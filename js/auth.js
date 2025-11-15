@@ -131,7 +131,8 @@ async function signup(event) {
                 data: {
                     name: name
                 },
-                emailRedirectTo: window.location.origin
+                emailRedirectTo: "https://shubham5177.github.io/Carbon.FootPrint.Tracker./"
+
             }
         });
 
