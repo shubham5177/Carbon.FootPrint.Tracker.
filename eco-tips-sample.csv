@@ -1,0 +1,29 @@
+category,question,answer,co2_savings,difficulty
+Transport,How to reduce car emissions,Use public transport or carpool. One bus can replace 40 cars on the road,2.4 kg per 10km,Easy
+Transport,What about electric vehicles,EVs produce 60% less CO2 than gas cars over their lifetime. Consider hybrid or full electric,1.5 kg per 10km,Medium
+Transport,Best way to commute short distances,Walk or bike for trips under 3km. Zero emissions and great exercise,2.4 kg per 10km,Easy
+Energy,How to save electricity at home,Switch to LED bulbs (75% less energy) and unplug devices when not in use,0.5 kg per day,Easy
+Energy,What is phantom power,Electronics use power even when off. Unplug chargers and use power strips,0.3 kg per day,Easy
+Energy,Should I use renewable energy,Yes! Solar panels can reduce home emissions by 80%. Check local incentives,1.2 kg per day,Hard
+Diet,Impact of meat on environment,Beef produces 60kg CO2 per kg. Chicken is 6kg. Plant proteins are 2kg or less,4 kg per day,Medium
+Diet,Benefits of vegetarian diet,Vegetarian diet reduces emissions by 50% compared to meat-based diet,3 kg per day,Medium
+Diet,What about local food,Buying local reduces transport emissions by up to 11%. Shop at farmers markets,0.5 kg per week,Easy
+Shopping,How to reduce packaging waste,Buy in bulk with reusable containers. Choose products with minimal packaging,0.8 kg per week,Easy
+Shopping,Is fast fashion harmful,Fashion industry produces 10% of global emissions. Buy quality over quantity,1.5 kg per purchase,Medium
+Shopping,Benefits of second-hand shopping,Buying used reduces manufacturing emissions by 100%. Check thrift stores first,2 kg per item,Easy
+Water,How to conserve water at home,Take 5-minute showers (saves 25 gallons). Fix leaky faucets immediately,0.4 kg per day,Easy
+Water,What uses most water,Toilet flushes (24%) and showers (20%). Install low-flow fixtures,0.6 kg per day,Medium
+Recycling,What can I recycle,Most paper cardboard glass metal and plastic 1-2 can be recycled. Check local guidelines,0.7 kg per week,Easy
+Recycling,How to start composting,Food scraps make great compost. Use a bin or pile. Reduces methane in landfills,1 kg per week,Medium
+Home,Best thermostat temperature,68F in winter 78F in summer. Each degree saves 3% on heating/cooling,0.8 kg per day,Easy
+Home,Should I improve insulation,Yes! Proper insulation can cut heating/cooling costs by 20% and reduce emissions,1.5 kg per day,Hard
+Office,How to be eco-friendly at work,Print double-sided use reusable coffee cups turn off computer at night,0.5 kg per day,Easy
+Office,Remote work impact on emissions,Working from home 2-3 days reduces commute emissions by 40-60%,3 kg per week,Easy
+Travel,Eco-friendly vacation options,Choose trains over planes when possible. Trains produce 90% less CO2,80 kg per trip,Medium
+Travel,Carbon offset for flights,Plant trees or support renewable projects. Typical flight costs $20-50 to offset,Varies,Easy
+General,What is carbon footprint,Total greenhouse gases produced by your actions measured in CO2 equivalent,N/A,N/A
+General,Why does it matter,Global average is 4 tons/person but sustainable level is 2 tons. We must reduce,N/A,N/A
+General,How to calculate my footprint,Track transport energy food and shopping daily. EcoTrack helps you monitor this,N/A,Easy
+Tips,Easiest way to start,Start with one change. Reusable water bottle saves 156 plastic bottles per year,0.3 kg per day,Easy
+Tips,Best habit to build,Log your activities daily in EcoTrack. Awareness drives behavior change,N/A,Easy
+Tips,How to stay motivated,Join community challenges earn badges celebrate small wins with friends,N/A,Easy

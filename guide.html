@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getting Started Guide - EcoTrack</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .guide-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 20px;
+        }
+        
+        .guide-progress {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--bg-card);
+            z-index: 0;
+        }
+        
+        .progress-line {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.5s ease;
+            z-index: 1;
+        }
+        
+        .step-indicator {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+        
+        .step-indicator.completed {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .step-indicator.active {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.2);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+        }
+        
+        .guide-card {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            display: none;
+        }
+        
+        .guide-card.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .guide-card h3 {
+            color: var(--primary);
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .guide-steps-list {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+        
+        .guide-steps-list li {
+            counter-increment: step-counter;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: var(--bg-card);
+            border-radius: 8px;
+            position: relative;
+            padding-left: 4rem;
+        }
+        
+        .guide-steps-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        
+        .guide-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .guide-actions .btn {
+            flex: 1;
+        }
+        
+        .guide-video {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: var(--bg-card);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1.5rem 0;
+            color: var(--text-muted);
+        }
+        
+        .tip-box {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+        
+        .tip-box strong {
+            color: var(--primary);
+        }
+        
+        @media (max-width: 768px) {
+            .progress-steps {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            .progress-steps::before,
+            .progress-line {
+                display: none;
+            }
+            .guide-actions {
+                flex-direction: column;
+            }
+            .guide-steps-list li {
+                padding-left: 3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <button class="mobile-menu-btn" onclick="openMobileMenu()">☰</button>
+                <a href="index.html" class="logo">🌱 EcoTrack</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="guide.html">Guide</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="login.html" class="btn btn-secondary logged-out-nav">Login</a>
+                    <a href="signup.html" class="btn btn-primary logged-out-nav">Sign Up</a>
+                    <div class="logged-in-nav user-menu">
+                        <a href="dashboard.html" class="btn btn-primary">Dashboard</a>
+                        <div class="user-avatar" onclick="logout()">
+                            <span id="userInitial">U</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="guide-container">
+        <h1 class="section-title">🚀 Getting Started with EcoTrack</h1>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">
+            Follow this step-by-step guide to start tracking your carbon footprint
+        </p>
+
+        <!-- Progress Indicator -->
+        <div class="guide-progress">
+            <div class="progress-steps">
+                <div class="progress-line" id="progressLine" style="width: 0%"></div>
+                <div class="step-indicator active" data-step="1">1</div>
+                <div class="step-indicator" data-step="2">2</div>
+                <div class="step-indicator" data-step="3">3</div>
+                <div class="step-indicator" data-step="4">4</div>
+                <div class="step-indicator" data-step="5">5</div>
+            </div>
+            <div style="text-align: center; color: var(--text-muted); margin-top: 1rem;">
+                Step <span id="currentStepText">1</span> of 5
+            </div>
+        </div>
+
+        <!-- Step 1: Sign Up -->
+        <div class="guide-card active" id="step1" data-step="1">
+            <h3>📝 Step 1: Create Your Account</h3>
+            <p>Let's start by creating your EcoTrack account to save your progress.</p>
+
+            <ul class="guide-steps-list">
+                <li>Click the "Sign Up" button in the navigation menu</li>
+                <li>Enter your name, email, and create a strong password</li>
+                <li>Check your email for a confirmation link</li>
+                <li>Click the confirmation link to activate your account</li>
+                <li>Return to EcoTrack and log in with your credentials</li>
+            </ul>
+
+            <div class="tip-box">
+                <strong>💡 Pro Tip:</strong> Use a password manager to create and store a secure password!
+            </div>
+
+            <div class="guide-actions">
+                <a href="signup.html" class="btn btn-primary">Create Account Now</a>
+                <button class="btn btn-secondary" onclick="nextStep()">Already Have Account →</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Understanding Dashboard -->
+        <div class="guide-card" id="step2" data-step="2">
+            <h3>📊 Step 2: Understanding Your Dashboard</h3>
+            <p>Your dashboard is your carbon tracking command center. Here's what you'll see:</p>
+
+            <ul class="guide-steps-list">
+                <li><strong>Daily Footprint:</strong> Your CO₂ emissions for today</li>
+                <li><strong>Weekly Average:</strong> Average daily emissions over the past week</li>
+                <li><strong>Monthly Total:</strong> Total emissions for the current month</li>
+                <li><strong>Category Breakdown:</strong> See which activities contribute most</li>
+                <li><strong>Trend Chart:</strong> Track your progress over time</li>
+                <li><strong>Badges:</strong> Achievements unlocked for eco-friendly actions</li>
+            </ul>
+
+            <div class="tip-box">
+                <strong>💡 Target Goal:</strong> The global average is 28.5 kg CO₂/day. Aim to stay below this!
+            </div>
+
+            <div class="guide-actions">
+                <button class="btn btn-secondary" onclick="prevStep()">← Previous</button>
+                <button class="btn btn-primary" onclick="nextStep()">Next Step →</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Log First Activity -->
+        <div class="guide-card" id="step3" data-step="3">
+            <h3>🌱 Step 3: Log Your First Activity</h3>
+            <p>Now let's track your carbon footprint by logging your daily activities!</p>
+
+            <ul class="guide-steps-list">
+                <li><strong>Go to Lifestyle Page:</strong> Click "Lifestyle" in the navigation</li>
+                <li><strong>Choose Transport:</strong> How did you travel today? (Car, Bus, Bike, Walking)</li>
+                <li><strong>Enter Distance:</strong> How far did you travel? (in kilometers)</li>
+                <li><strong>Select Energy Usage:</strong> Low, Medium, or High home energy</li>
+                <li><strong>Pick Your Diet:</strong> Vegan, Vegetarian, or Meat-based</li>
+                <li><strong>Shopping Habits:</strong> Minimal, Moderate, or Frequent</li>
+                <li><strong>Calculate:</strong> Click "Calculate Footprint" to see your daily CO₂</li>
+            </ul>
+
+            <div class="tip-box">
+                <strong>💡 Quick Tip:</strong> Start with yesterday's activities if you're not sure about today yet!
+            </div>
+
+            <div class="guide-actions">
+                <button class="btn btn-secondary" onclick="prevStep()">← Previous</button>
+                <a href="lifestyle.html" class="btn btn-primary">Log Activity Now</a>
+                <button class="btn btn-secondary" onclick="nextStep()">Skip →</button>
+            </div>
+        </div>
+
+        <!-- Step 4: AI Assistant -->
+        <div class="guide-card" id="step4" data-step="4">
+            <h3>🤖 Step 4: Get Personalized Tips</h3>
+            <p>Use our AI assistant to get customized advice for reducing your footprint.</p>
+
+            <ul class="guide-steps-list">
+                <li><strong>Access AI Assistant:</strong> Click "AI Assistant" in the menu</li>
+                <li><strong>Ask Questions:</strong> Type any question about sustainability</li>
+                <li><strong>Upload CSV (Optional):</strong> Add custom eco-tips from a CSV file</li>
+                <li><strong>Switch Modes:</strong> Choose between Rule-Based or OpenAI GPT</li>
+                <li><strong>Get Recommendations:</strong> Receive tailored advice based on your data</li>
+            </ul>
+
+            <div class="tip-box">
+                <strong>💡 Try Asking:</strong> "How can I reduce my transport emissions?" or "What are the best ways to save energy at home?"
+            </div>
+
+            <div class="guide-actions">
+                <button class="btn btn-secondary" onclick="prevStep()">← Previous</button>
+                <a href="chatbot.html" class="btn btn-primary">Try AI Assistant</a>
+                <button class="btn btn-secondary" onclick="nextStep()">Next →</button>
+            </div>
+        </div>
+
+        <!-- Step 5: Explore Features -->
+        <div class="guide-card" id="step5" data-step="5">
+            <h3>🎯 Step 5: Explore More Features</h3>
+            <p>You're all set! Here's what else you can do with EcoTrack:</p>
+
+            <ul class="guide-steps-list">
+                <li><strong>Community Leaderboard:</strong> See how you rank against other eco-warriors</li>
+                <li><strong>Carbon Marketplace:</strong> Offset your emissions by supporting green projects</li>
+                <li><strong>Settings:</strong> Customize theme, notifications, and profile</li>
+                <li><strong>Weekly Tracking:</strong> Build a habit by logging daily</li>
+                <li><strong>Earn Badges:</strong> Unlock achievements for eco-friendly actions</li>
+                <li><strong>Export Data:</strong> Download your carbon footprint history</li>
+            </ul>
+
+            <div class="tip-box">
+                <strong>🎉 Congratulations!</strong> You're ready to start your sustainability journey. Remember: every small action counts!
+            </div>
+
+            <div class="guide-actions">
+                <button class="btn btn-secondary" onclick="prevStep()">← Previous</button>
+                <a href="dashboard.html" class="btn btn-primary">Go to Dashboard</a>
+                <button class="btn btn-secondary" onclick="restartGuide()">Restart Guide</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div style="text-align: center; padding: 2rem 0; color: var(--text-muted);">
+                © 2025 EcoTrack. All rights reserved. Made with 💚 for the planet.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/guide.js"></script>
+</body>
+
+</html>

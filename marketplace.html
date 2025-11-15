@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace - EcoTrack</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <div class="logo">🌱 EcoTrack</div>
+            <button class="mobile-close-btn" onclick="closeMobileMenu()">✕</button>
+        </div>
+        <div class="mobile-nav-links logged-in-nav active">
+            <a href="dashboard.html" class="mobile-nav-link">📊 Dashboard</a>
+            <a href="lifestyle.html" class="mobile-nav-link">🌱 Lifestyle</a>
+            <a href="chatbot.html" class="mobile-nav-link">🤖 AI Assistant</a>
+            <a href="community.html" class="mobile-nav-link">👥 Community</a>
+            <a href="marketplace.html" class="mobile-nav-link">🌳 Marketplace</a>
+            <a href="settings.html" class="mobile-nav-link">⚙️ Settings</a>
+            <a href="#" class="mobile-nav-link" onclick="logout();" style="color: var(--danger);">🚪 Logout</a>
+        </div>
+    </div>
+
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <button class="mobile-menu-btn" onclick="openMobileMenu()">☰</button>
+                <a href="index.html" class="logo">🌱 EcoTrack</a>
+                <ul class="nav-links logged-in-nav active">
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="lifestyle.html">Lifestyle</a></li>
+                    <li><a href="chatbot.html">AI Assistant</a></li>
+                    <li><a href="community.html">Community</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <div class="logged-in-nav active user-menu">
+                        <a href="settings.html" class="btn btn-secondary">⚙️ Settings</a>
+                        <div class="user-avatar" onclick="logout()">
+                            <span id="userInitial">U</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding: 2rem 20px;">
+        <h2 class="section-title">Carbon Offset Projects</h2>
+        <div class="marketplace-grid">
+            <div class="project-card">
+                <div class="project-image">🌳</div>
+                <div class="project-content">
+                    <h3 class="project-title">Amazon Rainforest Protection</h3>
+                    <p class="project-impact">Offsets: 50 tons CO₂/year</p>
+                    <p>Protect vital rainforest ecosystems and support indigenous communities through sustainable conservation efforts.</p>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="donateToProject('Amazon Rainforest', 50)">Donate $50</button>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">🌊</div>
+                <div class="project-content">
+                    <h3 class="project-title">Ocean Cleanup Initiative</h3>
+                    <p class="project-impact">Offsets: 30 tons CO₂/year</p>
+                    <p>Remove plastic waste and restore marine ecosystems while protecting ocean biodiversity.</p>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="donateToProject('Ocean Cleanup', 30)">Donate $30</button>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">💨</div>
+                <div class="project-content">
+                    <h3 class="project-title">Wind Farm Development</h3>
+                    <p class="project-impact">Offsets: 200 tons CO₂/year</p>
+                    <p>Build renewable wind energy infrastructure in rural communities, reducing fossil fuel dependency.</p>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="donateToProject('Wind Farm', 100)">Donate $100</button>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">🌾</div>
+                <div class="project-content">
+                    <h3 class="project-title">Sustainable Farming</h3>
+                    <p class="project-impact">Offsets: 40 tons CO₂/year</p>
+                    <p>Support regenerative agriculture practices and carbon sequestration through sustainable farming methods.</p>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="donateToProject('Sustainable Farming', 35)">Donate $35</button>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">🌲</div>
+                <div class="project-content">
+                    <h3 class="project-title">Reforestation Program</h3>
+                    <p class="project-impact">Offsets: 80 tons CO₂/year</p>
+                    <p>Plant native trees in deforested areas to restore natural habitats and absorb carbon dioxide.</p>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="donateToProject('Reforestation', 45)">Donate $45</button>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">☀️</div>
+                <div class="project-content">
+                    <h3 class="project-title">Solar Panel Initiative</h3>
+                    <p class="project-impact">Offsets: 150 tons CO₂/year</p>
+                    <p>Install solar panels in underserved communities, providing clean energy access and reducing emissions.</p>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="donateToProject('Solar Panel', 75)">Donate $75</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div style="text-align: center; padding: 2rem 0; color: var(--text-muted);">
+                © 2025 EcoTrack. All rights reserved. Made with 💚 for the planet.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        function donateToProject(projectName, amount) {
+            showToast(`Thank you for supporting ${projectName}! Your $${amount} donation makes a difference! 🌍💚`);
+        }
+    </script>
+</body>
+
+</html>

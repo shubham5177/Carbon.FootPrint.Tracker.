@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EcoTrack</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <div class="logo">🌱 EcoTrack</div>
+            <button class="mobile-close-btn" onclick="closeMobileMenu()">✕</button>
+        </div>
+
+        <div class="mobile-nav-links logged-in-nav active">
+            <a href="dashboard.html" class="mobile-nav-link" onclick="closeMobileMenu();">📊 Dashboard</a>
+            <a href="lifestyle.html" class="mobile-nav-link" onclick="closeMobileMenu();">🌱 Lifestyle</a>
+            <a href="chatbot.html" class="mobile-nav-link" onclick="closeMobileMenu();">🤖 AI Assistant</a>
+            <a href="community.html" class="mobile-nav-link" onclick="closeMobileMenu();">👥 Community</a>
+            <a href="marketplace.html" class="mobile-nav-link" onclick="closeMobileMenu();">🌳 Marketplace</a>
+            <a href="settings.html" class="mobile-nav-link" onclick="closeMobileMenu();">⚙️ Settings</a>
+            <a href="#" class="mobile-nav-link" onclick="logout(); closeMobileMenu();" style="color: var(--danger);">🚪 Logout</a>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <button class="mobile-menu-btn" onclick="openMobileMenu()">☰</button>
+                <a href="index.html" class="logo">🌱 EcoTrack</a>
+
+                <ul class="nav-links logged-in-nav active">
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="lifestyle.html">Lifestyle</a></li>
+                    <li><a href="chatbot.html">AI Assistant</a></li>
+                    <li><a href="community.html">Community</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <div class="logged-in-nav active user-menu">
+                        <a href="settings.html" class="btn btn-secondary">⚙️ Settings</a>
+                        <div class="user-avatar" onclick="logout()">
+                            <span id="userInitial">U</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="container" style="padding: 2rem 20px;">
+        <h2 class="section-title">Your Carbon Dashboard</h2>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3 class="card-title">Today's Footprint</h3>
+                <div class="emission-score" id="dailyScore">0.0</div>
+                <div class="emission-label">kg CO₂</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="dailyProgress" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="card">
+                <h3 class="card-title">Weekly Average</h3>
+                <div class="emission-score" id="weeklyScore">0.0</div>
+                <div class="emission-label">kg CO₂/day</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="weeklyProgress" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="card">
+                <h3 class="card-title">Monthly Total</h3>
+                <div class="emission-score" id="monthlyScore">0</div>
+                <div class="emission-label">kg CO₂</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="monthlyProgress" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 2rem;">
+            <h3 class="card-title">Emissions by Category</h3>
+            <div class="chart-container">
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 2rem;">
+            <h3 class="card-title">Weekly Trend</h3>
+            <div class="chart-container">
+                <canvas id="trendChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 class="card-title">Your Badges</h3>
+            <div class="badges-grid" id="badgesGrid">
+                <!-- Badges will be dynamically loaded -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About EcoTrack</h3>
+                    <p style="color: var(--text-muted);">Track, reduce, and offset your carbon footprint with AI-powered insights and community support.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="features.html">Features</a>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="marketplace.html">Marketplace</a>
+                    <a href="community.html">Community</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <a href="#">Documentation</a>
+                    <a href="#">API</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Support</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(16, 185, 129, 0.2); color: var(--text-muted);">
+                © 2025 EcoTrack. All rights reserved. Made with 💚 for the planet.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
